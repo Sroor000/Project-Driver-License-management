@@ -42,11 +42,31 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Repositoies\IPersonRepository.cs" />
+    <Compile Include="Repositoies\PersonRepository.cs" />
+    <Compile Include="StrongTypeNames\PeronsColumnsName.cs" />
+    <Compile Include="Interfaces\IAccessData.cs" />
+    <Compile Include="Interfaces\IApplication.cs" />
+    <Compile Include="Interfaces\IDriver.cs" />
+    <Compile Include="Interfaces\Iqueries\IEntityQueries.cs" />
+    <Compile Include="Interfaces\IInternationalLicense.cs" />
+    <Compile Include="Interfaces\ILocalApplication.cs" />
+    <Compile Include="Interfaces\ILocalLicense.cs" />
+    <Compile Include="Interfaces\IGenricRepository.cs" />
+    <Compile Include="Interfaces\IPeopleData.cs" />
+    <Compile Include="Interfaces\Iqueries\IPersonQueries.cs" />
+    <Compile Include="Interfaces\ITest.cs" />
+    <Compile Include="Interfaces\ITestAppointment.cs" />
+    <Compile Include="Interfaces\IUser.cs" />
     <Compile Include="PeopleData\ClsPeopleAccessData.cs" />
     <Compile Include="ClsDataBase .cs" />
-    <Compile Include="PeopleData\DatabaseConnection.cs" />
+    <Compile Include="DatabaseConnection.cs" />
     <Compile Include="PeopleData\PeopleDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="queries\Personqueries.cs" />
+    <Compile Include="UserData\ClsDataUserAccess.cs" />
+    <Compile Include="UserData\UserDTO.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

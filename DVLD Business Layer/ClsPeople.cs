@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Acess_Data_Layer.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace Project_Driver_License_management
 {
     public class ClsPeople
     {
-     
+     private IPeopleData _peopleData; 
         public int   PersonID      { get; set; }
         public string FirstName  { get; set; }
         public string SecondName  { get; set; }
@@ -26,8 +27,10 @@ namespace Project_Driver_License_management
         public string ImagePath   { get; set; }
       public enum enmode {enAddnew=0,enUpdate=1};
         public enmode Mode=enmode.enAddnew;
-
         public ClsPeople()
+        {
+        }
+        public ClsPeople(IPeopleData peopledata)
         {
            this. PersonID      =-1;
            this.  FirstName    =string.Empty;
@@ -43,6 +46,7 @@ namespace Project_Driver_License_management
            this. Email         =string.Empty;
            this. ImagePath     =string.Empty;
             this.Mode = enmode.enAddnew;
+            _peopleData = peopledata;
                  }
 
 

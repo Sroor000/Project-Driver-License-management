@@ -54,7 +54,7 @@ namespace Project_Driver_License_management
 
         private void Btn_AccountSettings_Click(object sender, EventArgs e)
         {
-
+            accToolStripMenuItem_Click(sender,e);
         }
 
         private void accToolStripMenuItem_Click(object sender, EventArgs e)

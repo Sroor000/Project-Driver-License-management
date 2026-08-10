@@ -128,7 +128,7 @@ namespace Project_Driver_License_management
     string LastName, string National_No, DateTime BirthofDate, string Gender,
     string Phone, string country, string Address, string Email, string ImagePath)
         {
-            int NationalityID = int.Parse(country);
+            int CountryID = int.Parse(country);
             bool isSuccess = false;
             string query = @"
         INSERT INTO People 
@@ -149,7 +149,7 @@ namespace Project_Driver_License_management
                 cmd.Parameters.AddWithValue("@BirthofDate", BirthofDate);
                 cmd.Parameters.AddWithValue("@Gender", Gender);
                 cmd.Parameters.AddWithValue("@Phone", Phone);
-                cmd.Parameters.AddWithValue("@country", NationalityID);
+                cmd.Parameters.AddWithValue("@country", CountryID);
                 cmd.Parameters.AddWithValue("@Address", Address);
                 cmd.Parameters.AddWithValue("@Email", Email);
                 cmd.Parameters.AddWithValue("@ImagePath", ImagePath);
@@ -776,7 +776,7 @@ namespace Project_Driver_License_management
 
             return isSuccess;
         }
-        public static DataTable GenralQuery(string query)
+        public static DataTable   GenralQuery(string query)
         {
             DataTable dt = new DataTable();
             using (SqlCommand cmd = new SqlCommand(query, con))

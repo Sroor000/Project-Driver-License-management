@@ -1,5 +1,7 @@
-﻿using Project_Driver_License_management;
+﻿using Acess_Data_Layer.Interfaces;
+using Project_Driver_License_management;
 using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 
@@ -8,7 +10,7 @@ namespace Acess_Data_Layer
 
 
 
-    public class ClsPeopleAccessData
+    public class ClsPeopleAccessData :IPeopleData
     {
         private static void AddParameters(SqlCommand cmd, PeopleDTO dto)
         {
@@ -119,7 +121,7 @@ namespace Acess_Data_Layer
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
-        public static PeopleDTO GetPersonByNationalNo(string nationalNo)
+        public static PeopleDTO GetPersonByNationalNo(string National_no)
         {
             PeopleDTO dto = null;
 
@@ -128,7 +130,7 @@ namespace Acess_Data_Layer
             using (SqlConnection con = DatabaseConnection.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, con))
             {
-                cmd.Parameters.AddWithValue("@NationalNo", nationalNo);
+                cmd.Parameters.AddWithValue("@NationalNo", National_no);
 
                 con.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -166,5 +168,138 @@ namespace Acess_Data_Layer
            
         }
 
+        public PeopleDTO Find(int PersonID)
+        {
+            PeopleDTO dto = null;
+
+            string query = "SELECT * FROM People WHERE PersonID = @PersonID";
+
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@PersonID", PersonID);
+
+                con.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        dto = MapReaderToPeopleDTO(reader);
+                    }
+                }
+            }
+
+            return dto;
+        }
+
+      
+
+        public bool Update(PeopleDTO dtoPeople)
+        {
+            string query = @"
+        UPDATE People SET
+            FirstName = @FirstName,
+            SecondName = @SecondName,
+            ThirdName = @ThirdName,
+            LastName = @LastName,
+            NationalNo = @NationalNo,
+            DateOfBirth = @DateOfBirth,
+            Gender = @Gender,
+            Phone = @Phone,
+            NationalityCountryID = @Country,
+            Address = @Address,
+            Email = @Email,
+            ImagePath = @ImagePath
+        WHERE PersonID = @PersonID
+    ";
+
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                AddParameters(cmd, dtoPeople);
+                cmd.Parameters.AddWithValue("@PersonID", dtoPeople.PersonID);
+
+                con.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+        public int Insert(PeopleDTO DtoPeople)
+        {
+            int NewPersonID = -1;
+            string query = @"
+        INSERT INTO People 
+        (FirstName, SecondName, ThirdName, LastName, NationalNo,
+         DateOfBirth, Gender, Phone, NationalityCountryID, Address, Email, ImagePath)
+output inserted.PersonID       
+VALUES 
+        (@FirstName, @SecondName, @ThirdName, @LastName, @NationalNo,
+         @DateOfBirth, @Gender, @Phone, @Country, @Address, @Email, @ImagePath)
+    ";
+
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                AddParameters(cmd, DtoPeople);
+
+                con.Open();
+             object result=  cmd.ExecuteScalar();
+            if(result != null)
+                {
+              NewPersonID = (int)result;
+                }
+            }
+            return NewPersonID;
+        }
+
+        public bool Delete(int PersonID)
+        {
+            string query = "delete from People where PersonID=@PersonID";
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                try
+                {
+                    con.Open();
+                    cmd.Parameters.AddWithValue("@PersonID", PersonID);
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    return rowsAffected > 0;
+                }
+                catch (Exception e) { throw new Exception(e.Message); }
+                finally { con.Close(); }
+            }
+
+
+
+        }
+
+        public DataTable GetAllData()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PeopleDTO Find(string National_no)
+        {
+            PeopleDTO dto = null;
+
+            string query = "SELECT * FROM People WHERE NationalNo = @NationalNo";
+
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@NationalNo", National_no);
+
+                con.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        dto = MapReaderToPeopleDTO(reader);
+                    }
+                }
+            }
+
+            return dto;
+        }
     }
 }
