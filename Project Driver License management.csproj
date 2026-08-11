@@ -829,6 +829,10 @@
     <None Include="Icons\Written Test 512.png" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="Acess Data Layer\Acess Data Layer.csproj">
+      <Project>{A5710111-209D-4186-932C-725104A084B8}</Project>
+      <Name>Acess Data Layer</Name>
+    </ProjectReference>
     <ProjectReference Include="DVLD Business Layer\DVLD Business Layer.csproj">
       <Project>{b15c438d-337d-4d05-a161-8cfbb914bccf}</Project>
       <Name>DVLD Business Layer</Name>

@@ -1,4 +1,7 @@
-﻿using Acess_Data_Layer.Interfaces;
+﻿using Acess_Data_Layer;
+using Acess_Data_Layer.Interfaces;
+using Acess_Data_Layer.Queries;
+using Acess_Data_Layer.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,6 +15,7 @@ namespace Project_Driver_License_management
     public class ClsPeople
     {
      private IPeopleData _peopleData; 
+        private  PersonRepository _personRepository;
         public int   PersonID      { get; set; }
         public string FirstName  { get; set; }
         public string SecondName  { get; set; }
@@ -29,6 +33,7 @@ namespace Project_Driver_License_management
         public enmode Mode=enmode.enAddnew;
         public ClsPeople()
         {
+            _personRepository = new PersonRepository(ClsDataBase.Str_Connection, new PersonQueries());
         }
         public ClsPeople(IPeopleData peopledata)
         {
@@ -118,6 +123,10 @@ namespace Project_Driver_License_management
         public static bool NationalNo_isExist(string NationalNo)
         {
             return ClsDataBase.NationalNO_isExist(NationalNo);
+        }
+       public Task<IReadOnlyList<PersonDto>> GetAllAsync()
+        {
+           return _personRepository.GetAllAsync();
         }
         private bool AddNewUser()
         {

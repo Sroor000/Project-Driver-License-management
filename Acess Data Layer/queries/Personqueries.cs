@@ -12,7 +12,7 @@ namespace Acess_Data_Layer.Queries
 
         public string SelectAll { get; } = @"
             SELECT * FROM People 
-            WHERE IsDeleted = 0;";
+            ";
 
         public string Insert { get; } = @"
             INSERT INTO People 

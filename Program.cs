@@ -16,7 +16,7 @@ namespace Project_Driver_License_management
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-          Application.Run(new Frmlogin());
+          Application.Run(new Frmtest());
            // Application.Run(new FrmAddorUpdate_ApplicationLocalLicense());
         }
     }

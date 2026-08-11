@@ -28,7 +28,7 @@ namespace Acess_Data_Layer.Repositories
             {
                 Id = Convert.ToInt32(reader[PersonColumns.Id]),
             
-                CreatedAt = Convert.ToDateTime(reader[PersonColumns.CreatedAt]),
+              //  CreatedAt = Convert.ToDateTime(reader[PersonColumns.CreatedAt]),
                 
 
                
@@ -41,7 +41,7 @@ namespace Acess_Data_Layer.Repositories
                 Address = reader[PersonColumns.Address].ToString(),
                 Phone = reader[PersonColumns.Phone].ToString(),
                 Email = reader[PersonColumns.Email] == DBNull.Value ? null : reader[PersonColumns.Email].ToString(),
-                NationalityCountryID = Convert.ToInt32(reader[PersonColumns.NationalityCountryID]),
+                //NationalityCountryID = Convert.ToInt32(reader[PersonColumns.NationalityCountryID]),
                 ImagePath = reader[PersonColumns.ImagePath] == DBNull.Value ? null : reader[PersonColumns.ImagePath].ToString()
             };
         }
@@ -107,7 +107,7 @@ namespace Acess_Data_Layer.Repositories
             return null;
         }
 
-        public async Task<IReadOnlyList<PersonDto>> GetAllAsync()
+        public async Task<IReadOnlyList<PersonDto>> GetAllAsync(CancellationToken token=default)
         {
             List<PersonDto> list = new List<PersonDto>();
 
@@ -206,10 +206,7 @@ namespace Acess_Data_Layer.Repositories
             throw new NotImplementedException();
         }
 
-        public Task<IReadOnlyList<PersonDto>> GetAllAsync(CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
-        }
+       
 
         public Task<PersonDto> AddAsync(PersonDto entity, CancellationToken cancellationToken = default)
         {

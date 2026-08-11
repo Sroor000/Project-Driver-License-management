@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.guna2ControlBox1 = new Guna.UI2.WinForms.Guna2ControlBox();
-            this.uS_Add_Update_UserData1 = new Project_Driver_License_management.US_Add_Update_UserData();
+            this.button1 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // guna2ControlBox1
@@ -42,32 +42,33 @@
             this.guna2ControlBox1.Size = new System.Drawing.Size(45, 29);
             this.guna2ControlBox1.TabIndex = 1;
             // 
-            // uS_Add_Update_UserData1
+            // button1
             // 
-            this.uS_Add_Update_UserData1.AutoSize = true;
-            this.uS_Add_Update_UserData1.Location = new System.Drawing.Point(205, 34);
-            this.uS_Add_Update_UserData1.Name = "uS_Add_Update_UserData1";
-            this.uS_Add_Update_UserData1.Size = new System.Drawing.Size(813, 517);
-            this.uS_Add_Update_UserData1.TabIndex = 2;
+            this.button1.Location = new System.Drawing.Point(151, 197);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(113, 49);
+            this.button1.TabIndex = 2;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // Frmtest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1395, 662);
-            this.Controls.Add(this.uS_Add_Update_UserData1);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.guna2ControlBox1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Frmtest";
             this.Text = "Frmtest";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
         private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox1;
-        private US_Add_Update_UserData uS_Add_Update_UserData1;
+        private System.Windows.Forms.Button button1;
     }
 }
